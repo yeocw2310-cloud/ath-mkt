@@ -337,6 +337,9 @@ footer{background:var(--paper);padding:80px 0 40px}
 .links a:hover .t,.links a:focus-visible .t{transform:translateX(16px)}
 .links a:hover .ar,.links a:focus-visible .ar{transform:translate(-12px,-3px) rotate(45deg)}
 @media (max-width:760px){.final .wrap{grid-template-columns:1fr}.links a{padding:18px 2px}}
+.ig{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+.ig a{color:inherit;font-family:var(--en);font-weight:600;text-decoration:none;transition:color .2s}
+.ig a:hover,.ig a:focus-visible{color:var(--lime)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -428,10 +431,13 @@ footer{background:var(--paper);padding:80px 0 40px}
     <div class="mq" id="mq"></div>
     <div class="wrap">
       <div><span class="eyebrow" style="color:#fff">Start exploring</span><h2 class="h2" style="margin-top:16px">세상은 넓고,<br>이야기는 계속됩니다</h2><p class="desc">All Earth에서 세계 곳곳을 직접 둘러보세요.</p></div>
+      <div>
       <nav class="links" aria-label="바로가기">
         <a href="https://allearth-app.pages.dev/" target="_blank" rel="noopener"><span class="t">All Earth 시작하기</span><span class="ar" aria-hidden="true">↗</span></a>
         <a href="https://nick-kim-ptk.github.io/ath/dashboard.html" target="_blank" rel="noopener"><span class="t">실제 데이터 보기</span><span class="ar" aria-hidden="true">↗</span></a>
       </nav>
+      <p class="ig">새 도시 소식 받아보기 · <a href="https://www.instagram.com/glb.gummi/" target="_blank" rel="noopener">@glb.gummi <span aria-hidden="true">↗</span></a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -726,7 +732,7 @@ resize();layoutReel();addEventListener("load",layoutReel);requestAnimationFrame(
   }
 
   /* ---------- 2. CTA 노출 & 클릭 (클릭률 = 클릭 ÷ 노출) ---------- */
-  var CTAS=[['.hd .cta','header','상단 메뉴 MVP'],['#hu .btn-ink','hero','히어로 MVP'],['.links a[href*="allearth-app.pages.dev"]','final_mvp','하단 MVP 원형'],['.links a[href*="dashboard"]','final_dashboard','하단 실데이터 원형'],['footer a[href*="allearth-app.pages.dev"]','footer','푸터 MVP']];
+  var CTAS=[['.hd .cta','header','상단 메뉴 MVP'],['#hu .btn-ink','hero','히어로 MVP'],['.links a[href*="allearth-app.pages.dev"]','final_mvp','하단 MVP 원형'],['.links a[href*="dashboard"]','final_dashboard','하단 실데이터 원형'],['footer a[href*="allearth-app.pages.dev"]','footer','푸터 MVP'],['.ig a','instagram','하단 인스타그램']];
   CTAS.forEach(function(c){
     var el=document.querySelector(c[0]);if(!el)return;
     el.addEventListener('click',function(){ev('cta-click/'+c[1],'CTA 클릭 · '+c[2],'cta_click',{cta:c[1],label:c[2]},false);});
